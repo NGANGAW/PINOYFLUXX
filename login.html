@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign in | Pinoyflux</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="auth-body">
+    <aside class="auth-editorial" aria-label="Pinoyflux overview">
+      <div class="auth-editorial-brand">
+        <svg
+          class="brand-mark"
+          width="30"
+          height="30"
+          viewBox="0 0 28 28"
+          fill="none"
+          aria-hidden="true"
+        >
+          <rect x="1.5" y="1.5" width="25" height="25" rx="7" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.16)" stroke-width="1.35" />
+          <path d="M6.5 19H12V9H21.5" stroke="#f4f4f6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="6.5" cy="19" r="2.1" fill="#f4f4f6" />
+          <circle cx="21.5" cy="9" r="2.1" fill="#34d399" />
+          <circle cx="17" cy="19" r="1.9" stroke="#8b8b97" stroke-width="1.35" />
+        </svg>
+        <div>
+          <div class="auth-wordmark">Pinoy<span>flux</span></div>
+        </div>
+      </div>
+
+      <div class="auth-editorial-copy">
+        <div class="auth-kicker">
+          <span class="auth-kicker-dot" aria-hidden="true"></span>
+          WORKSTATION TELEMETRY CONSOLE
+        </div>
+        <h2>Precision air quality control for the soldering bench.</h2>
+        <p>
+          Real-time particulate and TVOC monitoring, automated fume extraction,
+          bidirectional maintenance diagnostics, and resilient local-first storage.
+        </p>
+
+        <div class="auth-specs">
+          <div class="auth-spec-item">
+            <span>Sensors</span>
+            <strong>PM2.5 · TVOC · DHT22</strong>
+          </div>
+          <div class="auth-spec-item">
+            <span>Modes</span>
+            <strong>AUTO · MAINT · SLEEP</strong>
+          </div>
+          <div class="auth-spec-item">
+            <span>Persistence</span>
+            <strong>SQLite + Cloud Sync</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-editorial-foot">Pinoyflux · Environmental Monitoring &amp; Control</div>
+    </aside>
+
+    <main class="auth-shell">
+      <div class="auth-card">
+        <header class="auth-brand-mobile">
+          <svg
+            class="brand-mark"
+            width="28"
+            height="28"
+            viewBox="0 0 28 28"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect x="1.5" y="1.5" width="25" height="25" rx="7" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.16)" stroke-width="1.35" />
+            <path d="M6.5 19H12V9H21.5" stroke="#f4f4f6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="6.5" cy="19" r="2.1" fill="#f4f4f6" />
+            <circle cx="21.5" cy="9" r="2.1" fill="#34d399" />
+            <circle cx="17" cy="19" r="1.9" stroke="#8b8b97" stroke-width="1.35" />
+          </svg>
+          <div>
+            <div class="auth-wordmark">Pinoy<span>flux</span></div>
+            <div class="auth-system-label">Environmental Monitoring &amp; Control</div>
+          </div>
+        </header>
+
+        <div class="auth-header">
+          <h1 id="auth-heading">Sign in</h1>
+          <p id="auth-subtitle" class="auth-subtitle">Enter your credentials to access the console.</p>
+        </div>
+
+        <div id="auth-notice" class="auth-notice" role="status" hidden></div>
+        <div id="auth-error" class="auth-error" role="alert" hidden></div>
+
+        <div id="setup-blocked-box" class="auth-notice warn" hidden>
+          <p>
+            Initial administrator setup is required before signing in. For security, setup is
+            disabled over proxied or remote connections.
+          </p>
+          <p class="auth-blocked-hint">
+            Complete setup directly on the local host or run <code>npm run create-admin</code>
+            from the server terminal.
+          </p>
+        </div>
+
+        <form id="login-form" class="auth-form" method="post" action="/api/v1/auth/login" novalidate>
+          <div class="field-group" id="setup-code-group" hidden>
+            <label for="login-setup-code">Setup Authorization Code</label>
+            <span id="setup-code-hint" class="field-hint">
+              Enter the one-time code shown in the local server console or your configured SETUP_TOKEN.
+            </span>
+            <div class="input-icon-wrap">
+              <span class="input-leading-icon" aria-hidden="true">
+                <i data-lucide="key-round" class="icon-sm"></i>
+              </span>
+              <input
+                id="login-setup-code"
+                name="setupCode"
+                type="text"
+                placeholder="Authorization code…"
+                autocomplete="one-time-code"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="next"
+                aria-describedby="setup-code-hint"
+              />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="login-username">Username</label>
+            <div class="input-icon-wrap">
+              <span class="input-leading-icon" aria-hidden="true">
+                <i data-lucide="user" class="icon-sm"></i>
+              </span>
+              <input
+                id="login-username"
+                name="username"
+                type="text"
+                placeholder="Username…"
+                autocomplete="username"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="next"
+                minlength="3"
+                maxlength="32"
+                required
+                autofocus
+              />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="login-password">Password</label>
+              <button
+                type="button"
+                id="toggle-password"
+                class="password-toggle"
+                aria-pressed="false"
+                aria-label="Show password"
+                aria-describedby="toggle-password-note"
+              >
+                <span id="toggle-password-text">Show</span>
+              </button>
+              <span id="toggle-password-note" class="visually-hidden">
+                Warning: this will display your password on the screen.
+              </span>
+            </div>
+            <span id="password-hint" class="field-hint" hidden>
+              Minimum 8 characters.
+            </span>
+            <div class="input-icon-wrap">
+              <span class="input-leading-icon" aria-hidden="true">
+                <i data-lucide="lock" class="icon-sm"></i>
+              </span>
+              <input
+                id="login-password"
+                name="password"
+                type="password"
+                placeholder="Password…"
+                autocomplete="current-password"
+                enterkeyhint="done"
+                minlength="8"
+                required
+              />
+            </div>
+          </div>
+
+          <button type="submit" id="login-submit" class="btn-primary auth-submit">
+            Sign In
+          </button>
+        </form>
+
+        <noscript>
+          <p class="auth-error">JavaScript is required to authenticate with Pinoyflux.</p>
+        </noscript>
+      </div>
+    </main>
+
+    <script src="/vendor/lucide.min.js"></script>
+    <script src="/vendor/motion.js"></script>
+    <script src="/motion-ui.js"></script>
+    <script src="/live-source.js"></script>
+    <script src="/login.js"></script>
+  </body>
+</html>
